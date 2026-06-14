@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  FIRE AND ICE BBQ — Design System                                   */
+/*  Dark, fire-inspired premium Texas BBQ palette.                     */
+/* ------------------------------------------------------------------ */
+@theme {
+	/* Core palette */
+	--color-black: #050505;
+	--color-charcoal: #0c0a09;
+	--color-charcoal-light: #1a1715;
+	--color-charcoal-soft: #211d1a;
+	--color-ash: #2b2622;
+
+	--color-cream: #f5f1ea;
+	--color-cream-dim: #cabfb1;
+
+	/* Fire accents */
+	--color-ember: #ff5a1f; /* primary orange */
+	--color-ember-dark: #c2410c;
+	--color-flame: #ff7a2d;
+	--color-blaze: #e11d2e; /* deep red */
+	--color-blaze-dark: #9f1218;
+	--color-gold: #e0a93b; /* warm gold */
+	--color-gold-light: #f3c969;
+
+	/* Ice accent (brand counterpoint) */
+	--color-ice: #5fb6d6;
+
+	/* Fonts */
+	--font-display: 'Bebas Neue', 'Oswald', system-ui, sans-serif;
+	--font-heading: 'Oswald', system-ui, sans-serif;
+	--font-sans: 'Inter', system-ui, sans-serif;
+
+	/* Custom animations */
+	--animate-flicker: flicker 3s ease-in-out infinite;
+	--animate-ember-rise: ember-rise 6s linear infinite;
+	--animate-smoke: smoke 8s ease-in-out infinite;
+	--animate-pulse-glow: pulse-glow 2.8s ease-in-out infinite;
+	--animate-shimmer: shimmer 2.5s linear infinite;
+}
+
+@keyframes flicker {
+	0%,
+	100% {
+		opacity: 1;
+		filter: brightness(1);
+	}
+	45% {
+		opacity: 0.92;
+		filter: brightness(1.08);
+	}
+	55% {
+		opacity: 0.86;
+		filter: brightness(0.96);
+	}
+}
+
+@keyframes ember-rise {
+	0% {
+		transform: translateY(0) translateX(0) scale(1);
+		opacity: 0;
+	}
+	10% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 0.6;
+	}
+	100% {
+		transform: translateY(-120vh) translateX(40px) scale(0.4);
+		opacity: 0;
+	}
+}
+
+@keyframes smoke {
+	0% {
+		transform: translateY(20px) scale(1);
+		opacity: 0;
+	}
+	30% {
+		opacity: 0.35;
+	}
+	100% {
+		transform: translateY(-80px) scale(1.6);
+		opacity: 0;
+	}
+}
+
+@keyframes pulse-glow {
+	0%,
+	100% {
+		box-shadow: 0 0 24px -6px rgba(255, 90, 31, 0.55);
+	}
+	50% {
+		box-shadow: 0 0 44px 2px rgba(255, 90, 31, 0.85);
+	}
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: -200% 0;
+	}
+	100% {
+		background-position: 200% 0;
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		background-color: var(--color-charcoal);
+		color: var(--color-cream);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5 {
+		font-family: var(--font-heading);
+		letter-spacing: 0.01em;
+	}
+
+	::selection {
+		background: var(--color-ember);
+		color: var(--color-black);
+	}
+
+	/* Custom scrollbar */
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: var(--color-black);
+	}
+	::-webkit-scrollbar-thumb {
+		background: linear-gradient(var(--color-ember-dark), var(--color-blaze-dark));
+		border-radius: 6px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.001ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.001ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+@utility font-display {
+	font-family: var(--font-display);
+	letter-spacing: 0.02em;
+}
+
+@utility text-gradient-fire {
+	background-image: linear-gradient(
+		100deg,
+		var(--color-gold-light),
+		var(--color-ember),
+		var(--color-blaze)
+	);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+}
+
+@utility container-px {
+	padding-inline: 1.25rem;
+	@media (min-width: 768px) {
+		padding-inline: 2.5rem;
+	}
+	@media (min-width: 1280px) {
+		padding-inline: 4rem;
+	}
+}
+
+/* Reveal-on-scroll initial state (paired with the `reveal` action) */
+.reveal-init {
+	opacity: 0;
+	transform: translateY(28px);
+}
